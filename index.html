@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Práctica Módulo 2 — Daniel</title>
+  <style>
+:root {
+  /* Palette */
+  --clr-bg: #0f1218;
+  --clr-surface: #151a23;
+  --clr-elev: #1a2030;
+  --clr-text: #e5e7eb;
+  --clr-muted: #9aa3b2;
+  --clr-accent: #8b5cf6; /* violet-500 */
+  --clr-accent-2: #22d3ee; /* cyan-400 */
+  --clr-warning: #f59e0b;
+  --clr-ok: #22c55e;
+
+  /* Typography */
+  --ff-base: "Inter", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+  --fs-300: clamp(.85rem, .8rem + .2vw, .95rem);
+  --fs-400: clamp(1rem, .9rem + .4vw, 1.125rem);
+  --fs-500: clamp(1.125rem, 1rem + .8vw, 1.375rem);
+  --fs-600: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+  --fs-700: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+  --fs-800: clamp(2rem, 1.6rem + 2vw, 3rem);
+
+  /* Layout */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --container: min(1200px, 92vw);
+  --shadow: 0 6px 24px rgba(0, 0, 0, .25);
+
+  /* Misc */
+  --gap: 1rem;
+}
+
+@import url('./variables.css');
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--ff-base);
+  font-size: var(--fs-400);
+  line-height: 1.6;
+  color: var(--clr-text);
+  background: radial-gradient(1200px 800px at 80% -10%, #192034 10%, transparent 60%) no-repeat, var(--clr-bg);
+}
+
+.container { width: var(--container); margin-inline: auto; }
+
+/* Header */
+.header {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(6px);
+  background: color-mix(in oklab, var(--clr-bg) 80%, transparent);
+  border-bottom: 1px solid #222838;
+}
+.header__inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: .8rem 0;
+}
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--clr-text); }
+.brand__logo { width: 120px; height: auto; filter: drop-shadow(0 4px 10px rgba(0,0,0,.35)); }
+.brand__name { font-size: var(--fs-600); font-weight: 700; letter-spacing: .5px; }
+.nav {
+  display: flex; gap: 1rem;
+  a { color: var(--clr-muted); text-decoration: none; padding: .5rem .8rem; border-radius: 999px; transition: background .2s ease, color .2s ease; }
+  a:hover, a:focus-visible { background: #23283a; color: var(--clr-text); }
+  a[aria-current="page"] { background: #23283a; color: var(--clr-text); }
+}
+
+/* Hero */
+.hero {
+  position: relative; isolation: isolate; overflow: clip;
+  border-bottom: 1px solid #222838;
+  .hero__bg {
+    position: absolute; inset: 0; z-index: -1;
+    background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjYwMCIgdmlld0JveD0iMCAwIDE2MDAgNjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmcxMzY0IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhiNWNmNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMmQzZWUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcxMzY0KSIvPgogIDxnIG9wYWNpdHk9IjAuMjUiPgogICAgPGNpcmNsZSBjeD0iMzIwLjAiIGN5PSIzNjAuMCIgcj0iMzAwLjAiIGZpbGw9IiNlYWIzMDgiLz4KICAgIDxjaXJjbGUgY3g9IjExMjAuMCIgY3k9IjI0MC4wIiByPSIyNzAuMCIgZmlsbD0iIzBlYTVlOSIvPgogIDwvZz4KICA8dGV4dCB4PSI1MCUiIHk9IjU4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkludGVyLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI3MiIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iMC4xNSI+RmlsbWF4PC90ZXh0Pgo8L3N2Zz4=') center/cover no-repeat;
+    filter: saturate(110%) contrast(1.05) brightness(.7);
+    opacity: .6;
+  }
+  .hero__content {
+    padding: 3rem 0 2rem 0;
+    display: grid; gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+  .hero__title { font-size: var(--fs-800); line-height: 1.1; }
+  .hero__subtitle { color: var(--clr-muted); font-size: var(--fs-500); max-width: 60ch; }
+  .hero__cta { display: inline-flex; gap: .8rem; align-items: center; padding: .8rem 1.2rem; border-radius: 999px;
+    background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent-2)); color: #0b0f16; text-decoration: none; font-weight: 700;
+    transition: transform .2s ease;
+  }
+  .hero__cta:hover { transform: translateY(-2px); }
+}
+
+/* Grid - cards + sidebar */
+.grid {
+  display: grid; gap: 1.4rem; padding-block: 1.8rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  .grid { grid-template-columns: 3fr 1fr; }
+}
+.cards {
+  display: grid; gap: 1.1rem;
+  grid-template-columns: repeat(12, 1fr);
+}
+.card {
+  grid-column: span 6; background: var(--clr-surface); border: 1px solid #23283a; border-radius: var(--radius);
+  overflow: clip; box-shadow: var(--shadow);
+  display: grid; grid-template-rows: auto 1fr auto;
+  transition: transform .18s ease, outline-color .18s ease;
+  outline: 1px solid transparent;
+  &:hover { transform: translateY(-3px); outline-color: #2b3150; }
+}
+@media (max-width: 640px) { .card { grid-column: 1/-1; } }
+.card--wide { grid-column: 1/-1; }
+.card__media {
+  aspect-ratio: 3/4; background: #0b0f16; display: block; width: 100%;
+  background-size: cover; background-position: center;
+}
+.card__body { padding: 1rem 1rem .5rem 1rem; display: grid; gap: .5rem; }
+.card__kicker { color: var(--clr-accent-2); font-weight: 600; text-transform: uppercase; font-size: .8rem; letter-spacing: .08em; }
+.card__title { font-size: var(--fs-600); margin: 0; }
+.card__meta { color: var(--clr-muted); font-size: .9rem; display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
+.card__actions { display: flex; justify-content: space-between; align-items: center; padding: .8rem 1rem 1.1rem 1rem; }
+.card__cta {
+  text-decoration: none; color: var(--clr-text); background: #23283a; padding: .55rem .9rem; border-radius: 10px;
+  border: 1px solid #2b3150; transition: background .2s ease, transform .2s ease;
+  &:hover { background: #2b3150; transform: translateY(-1px); }
+}
+
+/* Rating badge */
+.rating {
+  --val: 78; /* 0..100 */
+  --clr: var(--clr-ok);
+  display: inline-grid; place-items: center; width: 44px; height: 44px;
+  background: conic-gradient(var(--clr) calc(var(--val)*1%), #2b3150 0);
+  border-radius: 999px; font-weight: 800; font-size: .9rem; color: #0b0f16;
+  border: 2px solid #2b3150;
+}
+.rating::after { content: attr(data-rating); background: #e5e7eb; padding:.15rem .3rem; border-radius: 6px; font-size: .75rem; font-weight: 900; }
+
+/* Sidebar */
+.sidebar {
+  display: grid; gap: 1rem; align-content: start;
+}
+.widget {
+  background: var(--clr-surface); border: 1px solid #23283a; border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow);
+}
+.widget__title {
+  font-size: var(--fs-500); margin-top: 0; position: relative; padding-bottom: .6rem;
+}
+.widget__title::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: 36%; height: 3px;
+  background: linear-gradient(90deg, var(--clr-accent), var(--clr-accent-2));
+  border-radius: 999px;
+}
+.list {
+  display: grid; gap: .6rem; list-style: none; padding: 0; margin: 0;
+}
+.list__item {
+  a { color: var(--clr-muted); text-decoration: none; display: grid; gap: .2rem; }
+  a:hover { color: var(--clr-text); }
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid #222838; margin-top: 2rem; padding-block: 2rem; color: var(--clr-muted);
+  .footer__grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  a { color: var(--clr-muted); text-decoration: none; }
+  a:hover { color: var(--clr-text); }
+}
+@media (min-width: 900px) { .footer .footer__grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* DETAIL PAGE */
+.detail-hero {
+  position: relative; isolation: isolate; overflow: clip; min-height: 320px;
+  .detail-hero__bg { position: absolute; inset: 0; background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjYwMCIgdmlld0JveD0iMCAwIDE2MDAgNjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmc4MzQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjJjNTVlIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y0M2Y1ZSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNiZzgzNCkiLz4KICA8ZyBvcGFjaXR5PSIwLjI1Ij4KICAgIDxjaXJjbGUgY3g9IjMyMC4wIiBjeT0iMzYwLjAiIHI9IjMwMC4wIiBmaWxsPSIjYTc4YmZhIi8+CiAgICA8Y2lyY2xlIGN4PSIxMTIwLjAiIGN5PSIyNDAuMCIgcj0iMjcwLjAiIGZpbGw9IiMwNmI2ZDQiLz4KICA8L2c+CiAgPHRleHQgeD0iNTAlIiB5PSI1ODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJbnRlciwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNzIiIGZpbGw9IiMwMDAiIG9wYWNpdHk9IjAuMTUiPkRldGFsbGU8L3RleHQ+Cjwvc3ZnPg==') center/cover no-repeat; filter: brightness(.6); z-index: -1; }
+  .detail-hero__inner {
+    display: grid; gap: 1.5rem; grid-template-columns: 160px 1fr; padding: 2rem 0;
+    align-items: end;
+  }
+  .detail-hero__poster { width: 160px; aspect-ratio: 2/3; border-radius: 12px; border: 2px solid #2b3150; background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iOTAwIiB2aWV3Qm94PSIwIDAgNjAwIDkwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImczMDUxIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VmNDQ0NCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNGI4YTYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJncmFpbiI+CiAgICAgIDxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjIiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz4KICAgICAgPGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMC4yIi8+CiAgICAgIDxmZUJsZW5kIG1vZGU9Im92ZXJsYXkiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2czMDUxKSIvPgogIDxnIG9wYWNpdHk9IjAuMjUiIGZpbHRlcj0idXJsKCNncmFpbikiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwMDAiLz48L2c+CiAgPGNpcmNsZSBjeD0iMTUwLjAiIGN5PSIyNzAuMCIgcj0iMTA4LjAiIGZpbGw9IiNmNTllMGIiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjI3MC4wIiB5PSIxMzUuMCIgd2lkdGg9IjI0MC4wIiBoZWlnaHQ9IjYzMC4wIiByeD0iMjQuMCIgZmlsbD0iIzEwYjk4MSIgb3BhY2l0eT0iMC43Ii8+CiAgPHBhdGggZD0iTSAwIDcyMC4wIEMgMTUwLjAgNjMwLjAsIDMwMC4wIDgxMC4wLCA2MDAgNjc1LjAgTCA2MDAgOTAwIEwgMCA5MDAgWiIgZmlsbD0iIzYwYTVmYSIgb3BhY2l0eT0iMC42Ii8+CiAgPHRleHQgeD0iNTAlIiB5PSI4NzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJbnRlciwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzYiIGZpbGw9IiMxMTEiIG9wYWNpdHk9IjAuMzUiPk5vaXIgTW9kZXJubzwvdGV4dD4KPC9zdmc+') center/cover no-repeat; box-shadow: var(--shadow); }
+  .detail-hero__title { font-size: var(--fs-700); margin: 0; }
+  .detail-hero__meta { color: var(--clr-muted); display: flex; gap: .9rem; flex-wrap: wrap; }
+}
+@media (max-width: 640px) {
+  .detail-hero .detail-hero__inner { grid-template-columns: 1fr; align-items: start; }
+  .detail-hero .detail-hero__poster { width: 120px; }
+}
+.detail-content {
+  display: grid; gap: 1.5rem; grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  .detail-content { grid-template-columns: 2fr 1fr; }
+}
+.panel {
+  background: var(--clr-surface); border: 1px solid #23283a; border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow);
+}
+.cast {
+  display: grid; gap: .9rem; grid-template-columns: repeat(4, 1fr);
+}
+@media (max-width: 640px) {.cast { grid-template-columns: repeat(2, 1fr); }}
+.actor {
+  display: grid; gap: .5rem; justify-items: center; text-align: center;
+}
+.actor__img { width: 100%; aspect-ratio: 1/1; border-radius: 12px; background: #0b0f16; border: 1px solid #2b3150; background-size: cover; background-position: center; }
+.actor__name { margin: 0; font-weight: 600; }
+.actor__role { margin: 0; color: var(--clr-muted); font-size: .9rem; }
+
+/* PORTFOLIO */
+.section { padding-block: 2rem; }
+.section__title { font-size: var(--fs-600); margin-top: 0; position: relative; }
+.section__title::before {
+  content: "#"; color: var(--clr-accent-2); margin-right: .5rem; font-weight: 900;
+}
+
+.hero-portfolio {
+  display: grid; gap: 1rem; padding-block: 2.2rem;
+  .tag { display: inline-block; color: #0b0f16; background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent-2)); padding: .25rem .6rem; border-radius: 999px; font-weight: 800; letter-spacing: .02em; }
+  .title { font-size: var(--fs-800); margin: 0; }
+  .subtitle { color: var(--clr-muted); max-width: 70ch; }
+  .cta { display: inline-flex; gap: .5rem; align-items: center; padding: .7rem 1rem; border-radius: 10px; text-decoration: none; color: var(--clr-text); background: #23283a; border: 1px solid #2b3150; transition: transform .2s ease, background .2s ease; }
+  .cta:hover { background: #2b3150; transform: translateY(-2px); }
+}
+
+.projects {
+  display: grid; gap: 1rem; grid-template-columns: repeat(12, 1fr);
+}
+.project {
+  grid-column: span 6;
+  background: var(--clr-surface); border: 1px solid #23283a; border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow);
+  display: grid; gap: .6rem;
+  .project__cover { width: 100%; aspect-ratio: 16/9; border-radius: 10px; border: 1px solid #2b3150; background-size: cover; background-position: center; }
+  .project__title { margin: 0; font-size: var(--fs-500); }
+  .project__meta { color: var(--clr-muted); font-size: .9rem; }
+}
+@media (max-width: 640px) { .project { grid-column: 1/-1; } }
+
+.skills {
+  display: grid; gap: .6rem; grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 640px) { .skills { grid-template-columns: 1fr 1fr; } }
+.skill {
+  background: #23283a; border: 1px solid #2b3150; border-radius: 999px; padding: .5rem .8rem; display: inline-flex; justify-content: center;
+}
+
+.contact {
+  display: grid; gap: .8rem; grid-template-columns: 1fr 1fr;
+  input, textarea { width: 100%; background: #0b0f16; border: 1px solid #2b3150; padding: .7rem .8rem; color: var(--clr-text); border-radius: 10px; }
+  textarea { min-height: 120px; grid-column: 1/-1; }
+  button { justify-self: start; background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent-2)); border: 0; color: #0b0f16; font-weight: 800; padding: .7rem 1rem; border-radius: 10px; cursor: pointer; transition: transform .2s ease; }
+  button:hover { transform: translateY(-2px); }
+}
+@media (max-width: 640px) { .contact { grid-template-columns: 1fr; } }
+
+/* Accessibility focus */
+:focus-visible { outline: 2px solid var(--clr-accent-2); outline-offset: 2px; }
+  </style>
+  <style>
+    html { scroll-behavior: smooth; }
+    .nav a[aria-current="page"] { background: #23283a; color: var(--clr-text); }
+  </style>
+  <script>
+    // Highlight current nav link on hashchange
+    function updateNav() {
+      const links = document.querySelectorAll('.nav a');
+      const hash = window.location.hash || '#home';
+      links.forEach(a => a.setAttribute('aria-current', a.getAttribute('href')===hash ? 'page' : 'false'));
+    }
+    window.addEventListener('hashchange', updateNav);
+    window.addEventListener('DOMContentLoaded', function() {
+      if (!location.hash) location.hash = '#home';
+      updateNav();
+    });
+  </script>
+</head>
+<body>
+  
+<header class="header">
+  <div class="container header__inner">
+    <a class="brand" href="#home">
+      <img class="brand__logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCAyNDAgNjAiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJsZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4YjVjZjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMmQzZWUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjAiIHk9IjEyIiB3aWR0aD0iNDQiIGhlaWdodD0iMzYiIHJ4PSIxMCIgZmlsbD0idXJsKCNsZykiLz4KICA8Y2lyY2xlIGN4PSIyMiIgY3k9IjMwIiByPSI2IiBmaWxsPSIjMGIwZjE2Ii8+CiAgPHRleHQgeD0iNTgiIHk9IjM4IiBmb250LWZhbWlseT0iSW50ZXIsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjI0IiBmaWxsPSIjZTVlN2ViIj5GSUxNQVg8L3RleHQ+Cjwvc3ZnPg==" alt="Filmax logo" width="120" height="36" />
+      <span class="brand__name">Filmax Magazine</span>
+    </a>
+    <nav class="nav" aria-label="principal">
+      <a href="#home" aria-current="page">Inicio</a>
+      <a href="#detail">Detalle</a>
+      <a href="#portfolio">Portfolio</a>
+    </nav>
+  </div>
+</header>
+
+  
+<section id="home" class="hero" tabindex="-1">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="container hero__content">
+    <h1 class="hero__title">Estrenos, críticas y tendencias del cine</h1>
+    <p class="hero__subtitle">Una revista hecha para cinéfilos: selección editorial, tops semanales y dossier de directores. Diseño semántico, responsive y cuidando cada detalle de CSS.</p>
+    <a class="hero__cta" href="#detail">
+      Ver página detalle
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJjdXJyZW50Q29sb3IiPjxwYXRoIGQ9Ik0xMiAxNy4yNyAxOC4xOCAyMWwtMS42NC03LjAzTDIyIDkuMjRsLTcuMTktLjYyTDEyIDIgOS4xOSA4LjYyIDIgOS4yNGw1LjQ2IDQuNzNMNS44MiAyMXoiLz48L3N2Zz4=" alt="" width="20" height="20" />
+    </a>
+  </div>
+</section>
+
+<section class="container grid" aria-label="artículos">
+  <section class="cards" aria-label="artículos">
+    <article class="card card--wide">
+      <a href="#detail" class="card__media" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iOTAwIiB2aWV3Qm94PSIwIDAgNjAwIDkwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Imc1NTk0IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhiNWNmNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMmQzZWUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJncmFpbiI+CiAgICAgIDxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjIiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz4KICAgICAgPGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMC4yIi8+CiAgICAgIDxmZUJsZW5kIG1vZGU9Im92ZXJsYXkiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2c1NTk0KSIvPgogIDxnIG9wYWNpdHk9IjAuMjUiIGZpbHRlcj0idXJsKCNncmFpbikiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwMDAiLz48L2c+CiAgPGNpcmNsZSBjeD0iMTUwLjAiIGN5PSIyNzAuMCIgcj0iMTA4LjAiIGZpbGw9IiNlYWIzMDgiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjI3MC4wIiB5PSIxMzUuMCIgd2lkdGg9IjI0MC4wIiBoZWlnaHQ9IjYzMC4wIiByeD0iMjQuMCIgZmlsbD0iIzBlYTVlOSIgb3BhY2l0eT0iMC43Ii8+CiAgPHBhdGggZD0iTSAwIDcyMC4wIEMgMTUwLjAgNjMwLjAsIDMwMC4wIDgxMC4wLCA2MDAgNjc1LjAgTCA2MDAgOTAwIEwgMCA5MDAgWiIgZmlsbD0iI2Y5NzMxNiIgb3BhY2l0eT0iMC42Ii8+CiAgPHRleHQgeD0iNTAlIiB5PSI4NzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJbnRlciwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzYiIGZpbGw9IiMxMTEiIG9wYWNpdHk9IjAuMzUiPkNpbmUgQWJzdHJhY3RvPC90ZXh0Pgo8L3N2Zz4=')" aria-label="Ver detalle de película destacada"></a>
+      <div class="card__body">
+        <span class="card__kicker">Destacado</span>
+        <h2 class="card__title">La saga que define una década</h2>
+        <p class="card__meta">
+          <span>Acción</span> •
+          <span>dir. Jane Anderson</span> •
+          <span class="rating" style="--val:86" data-rating="8.6"></span>
+        </p>
+      </div>
+      <div class="card__actions">
+        <a class="card__cta" href="#detail">Leer artículo</a>
+        <small class="card__meta">12 min de lectura</small>
+      </div>
+    </article>
+
+    <article class="card">
+      <a href="#detail" class="card__media" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iOTAwIiB2aWV3Qm94PSIwIDAgNjAwIDkwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImczMDUxIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VmNDQ0NCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNGI4YTYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJncmFpbiI+CiAgICAgIDxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjIiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz4KICAgICAgPGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMC4yIi8+CiAgICAgIDxmZUJsZW5kIG1vZGU9Im92ZXJsYXkiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2czMDUxKSIvPgogIDxnIG9wYWNpdHk9IjAuMjUiIGZpbHRlcj0idXJsKCNncmFpbikiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwMDAiLz48L2c+CiAgPGNpcmNsZSBjeD0iMTUwLjAiIGN5PSIyNzAuMCIgcj0iMTA4LjAiIGZpbGw9IiNmNTllMGIiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjI3MC4wIiB5PSIxMzUuMCIgd2lkdGg9IjI0MC4wIiBoZWlnaHQ9IjYzMC4wIiByeD0iMjQuMCIgZmlsbD0iIzEwYjk4MSIgb3BhY2l0eT0iMC43Ii8+CiAgPHBhdGggZD0iTSAwIDcyMC4wIEMgMTUwLjAgNjMwLjAsIDMwMC4wIDgxMC4wLCA2MDAgNjc1LjAgTCA2MDAgOTAwIEwgMCA5MDAgWiIgZmlsbD0iIzYwYTVmYSIgb3BhY2l0eT0iMC42Ii8+CiAgPHRleHQgeD0iNTAlIiB5PSI4NzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJbnRlciwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzYiIGZpbGw9IiMxMTEiIG9wYWNpdHk9IjAuMzUiPk5vaXIgTW9kZXJubzwvdGV4dD4KPC9zdmc+')"></a>
+      <div class="card__body">
+        <span class="card__kicker">Crítica</span>
+        <h3 class="card__title">Sombras de ciudad</h3>
+        <p class="card__meta"><span>Noir</span> • <span>dir. Lee Chen</span> • <span class="rating" style="--val:78" data-rating="7.8"></span></p>
+      </div>
+      <div class="card__actions">
+        <a class="card__cta" href="#detail">Leer</a>
+        <small class="card__meta">7 min</small>
+      </div>
+    </article>
+
+    <article class="card">
+      <a href="#detail" class="card__media" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iOTAwIiB2aWV3Qm94PSIwIDAgNjAwIDkwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImcyMTA2IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyYzU1ZSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNDNmNWUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJncmFpbiI+CiAgICAgIDxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjIiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz4KICAgICAgPGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMC4yIi8+CiAgICAgIDxmZUJsZW5kIG1vZGU9Im92ZXJsYXkiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2cyMTA2KSIvPgogIDxnIG9wYWNpdHk9IjAuMjUiIGZpbHRlcj0idXJsKCNncmFpbikiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwMDAiLz48L2c+CiAgPGNpcmNsZSBjeD0iMTUwLjAiIGN5PSIyNzAuMCIgcj0iMTA4LjAiIGZpbGw9IiNhNzhiZmEiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjI3MC4wIiB5PSIxMzUuMCIgd2lkdGg9IjI0MC4wIiBoZWlnaHQ9IjYzMC4wIiByeD0iMjQuMCIgZmlsbD0iIzA2YjZkNCIgb3BhY2l0eT0iMC43Ii8+CiAgPHBhdGggZD0iTSAwIDcyMC4wIEMgMTUwLjAgNjMwLjAsIDMwMC4wIDgxMC4wLCA2MDAgNjc1LjAgTCA2MDAgOTAwIEwgMCA5MDAgWiIgZmlsbD0iI2ZiNzE4NSIgb3BhY2l0eT0iMC42Ii8+CiAgPHRleHQgeD0iNTAlIiB5PSI4NzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJbnRlciwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzYiIGZpbGw9IiMxMTEiIG9wYWNpdHk9IjAuMzUiPkF2ZW50dXJhIE5lbzwvdGV4dD4KPC9zdmc+')"></a>
+      <div class="card__body">
+        <span class="card__kicker">Reportaje</span>
+        <h3 class="card__title">Rodajes imposibles</h3>
+        <p class="card__meta"><span>Aventura</span> • <span>Equipo internacional</span> • <span class="rating" style="--val:82" data-rating="8.2"></span></p>
+      </div>
+      <div class="card__actions">
+        <a class="card__cta" href="#detail">Leer</a>
+        <small class="card__meta">9 min</small>
+      </div>
+    </article>
+
+    <article class="card">
+      <a href="#detail" class="card__media" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iOTAwIiB2aWV3Qm94PSIwIDAgNjAwIDkwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImcxMDAzIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhiNWNmNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMmQzZWUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJncmFpbiI+CiAgICAgIDxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjIiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz4KICAgICAgPGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMC4yIi8+CiAgICAgIDxmZUJsZW5kIG1vZGU9Im92ZXJsYXkiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2cxMDAzKSIvPgogIDxnIG9wYWNpdHk9IjAuMjUiIGZpbHRlcj0idXJsKCNncmFpbikiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwMDAiLz48L2c+CiAgPGNpcmNsZSBjeD0iMTUwLjAiIGN5PSIyNzAuMCIgcj0iMTA4LjAiIGZpbGw9IiNlYWIzMDgiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjI3MC4wIiB5PSIxMzUuMCIgd2lkdGg9IjI0MC4wIiBoZWlnaHQ9IjYzMC4wIiByeD0iMjQuMCIgZmlsbD0iIzBlYTVlOSIgb3BhY2l0eT0iMC43Ii8+CiAgPHBhdGggZD0iTSAwIDcyMC4wIEMgMTUwLjAgNjMwLjAsIDMwMC4wIDgxMC4wLCA2MDAgNjc1LjAgTCA2MDAgOTAwIEwgMCA5MDAgWiIgZmlsbD0iI2Y5NzMxNiIgb3BhY2l0eT0iMC42Ii8+CiAgPHRleHQgeD0iNTAlIiB5PSI4NzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJbnRlciwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzYiIGZpbGw9IiMxMTEiIG9wYWNpdHk9IjAuMzUiPkNsw6FzaWNvczwvdGV4dD4KPC9zdmc+')"></a>
+      <div class="card__body">
+        <span class="card__kicker">Top</span>
+        <h3 class="card__title">5 joyas ocultas de 2024</h3>
+        <p class="card__meta"><span>Selección</span> • <span>Redacción</span> • <span class="rating" style="--val:90" data-rating="9.0"></span></p>
+      </div>
+      <div class="card__actions">
+        <a class="card__cta" href="#detail">Leer</a>
+        <small class="card__meta">5 min</small>
+      </div>
+    </article>
+
+    <article class="card">
+      <a href="#detail" class="card__media" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iOTAwIiB2aWV3Qm94PSIwIDAgNjAwIDkwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Imc1NTE5IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VmNDQ0NCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNGI4YTYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJncmFpbiI+CiAgICAgIDxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjIiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz4KICAgICAgPGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMC4yIi8+CiAgICAgIDxmZUJsZW5kIG1vZGU9Im92ZXJsYXkiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2c1NTE5KSIvPgogIDxnIG9wYWNpdHk9IjAuMjUiIGZpbHRlcj0idXJsKCNncmFpbikiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwMDAiLz48L2c+CiAgPGNpcmNsZSBjeD0iMTUwLjAiIGN5PSIyNzAuMCIgcj0iMTA4LjAiIGZpbGw9IiNmNTllMGIiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjI3MC4wIiB5PSIxMzUuMCIgd2lkdGg9IjI0MC4wIiBoZWlnaHQ9IjYzMC4wIiByeD0iMjQuMCIgZmlsbD0iIzEwYjk4MSIgb3BhY2l0eT0iMC43Ii8+CiAgPHBhdGggZD0iTSAwIDcyMC4wIEMgMTUwLjAgNjMwLjAsIDMwMC4wIDgxMC4wLCA2MDAgNjc1LjAgTCA2MDAgOTAwIEwgMCA5MDAgWiIgZmlsbD0iIzYwYTVmYSIgb3BhY2l0eT0iMC42Ii8+CiAgPHRleHQgeD0iNTAlIiB5PSI4NzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJbnRlciwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzYiIGZpbGw9IiMxMTEiIG9wYWNpdHk9IjAuMzUiPkVudHJldmlzdGFzPC90ZXh0Pgo8L3N2Zz4=')"></a>
+      <div class="card__body">
+        <span class="card__kicker">Entrevista</span>
+        <h3 class="card__title">Hablamos con A. Romero</h3>
+        <p class="card__meta"><span>Directores</span> • <span>Trayectoria</span> • <span class="rating" style="--val:75" data-rating="7.5"></span></p>
+      </div>
+      <div class="card__actions">
+        <a class="card__cta" href="#detail">Leer</a>
+        <small class="card__meta">6 min</small>
+      </div>
+    </article>
+
+    <article class="card">
+      <a href="#detail" class="card__media" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iOTAwIiB2aWV3Qm94PSIwIDAgNjAwIDkwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImcyNDM3IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyYzU1ZSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNDNmNWUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJncmFpbiI+CiAgICAgIDxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjIiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz4KICAgICAgPGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMC4yIi8+CiAgICAgIDxmZUJsZW5kIG1vZGU9Im92ZXJsYXkiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2cyNDM3KSIvPgogIDxnIG9wYWNpdHk9IjAuMjUiIGZpbHRlcj0idXJsKCNncmFpbikiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwMDAiLz48L2c+CiAgPGNpcmNsZSBjeD0iMTUwLjAiIGN5PSIyNzAuMCIgcj0iMTA4LjAiIGZpbGw9IiNhNzhiZmEiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjI3MC4wIiB5PSIxMzUuMCIgd2lkdGg9IjI0MC4wIiBoZWlnaHQ9IjYzMC4wIiByeD0iMjQuMCIgZmlsbD0iIzA2YjZkNCIgb3BhY2l0eT0iMC43Ii8+CiAgPHBhdGggZD0iTSAwIDcyMC4wIEMgMTUwLjAgNjMwLjAsIDMwMC4wIDgxMC4wLCA2MDAgNjc1LjAgTCA2MDAgOTAwIEwgMCA5MDAgWiIgZmlsbD0iI2ZiNzE4NSIgb3BhY2l0eT0iMC42Ii8+CiAgPHRleHQgeD0iNTAlIiB5PSI4NzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJbnRlciwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzYiIGZpbGw9IiMxMTEiIG9wYWNpdHk9IjAuMzUiPkRyYW1hIFN1dGlsPC90ZXh0Pgo8L3N2Zz4=')"></a>
+      <div class="card__body">
+        <span class="card__kicker">Crítica</span>
+        <h3 class="card__title">El eco del silencio</h3>
+        <p class="card__meta"><span>Drama</span> • <span>Ópera prima</span> • <span class="rating" style="--val:81" data-rating="8.1"></span></p>
+      </div>
+      <div class="card__actions">
+        <a class="card__cta" href="#detail">Leer</a>
+        <small class="card__meta">8 min</small>
+      </div>
+    </article>
+  </section>
+
+  <aside class="sidebar" aria-label="lateral">
+    <section class="widget">
+      <h2 class="widget__title">Tendencias</h2>
+      <ol class="list">
+        <li class="list__item"><a href="#detail"><strong>#1</strong> El regreso del thriller elegante</a></li>
+        <li class="list__item"><a href="#detail"><strong>#2</strong> Minimalismo en bandas sonoras</a></li>
+        <li class="list__item"><a href="#detail"><strong>#3</strong> Nuevos horizontes de sci‑fi</a></li>
+      </ol>
+    </section>
+    <section class="widget">
+      <h2 class="widget__title">Newsletter</h2>
+      <p>Recibe estrenos y críticas cada semana.</p>
+      <form class="contact" onsubmit="return false" aria-label="suscripción">
+        <input type="email" placeholder="tu@email.com" aria-label="Email" required />
+        <button type="submit">Suscribirme</button>
+      </form>
+    </section>
+  </aside>
+</section>
+
+  
+<section id="detail" class="detail-hero" tabindex="-1">
+  <div class="detail-hero__bg" aria-hidden="true"></div>
+  <div class="container detail-hero__inner">
+    <div class="detail-hero__poster" role="img" aria-label="Carátula de la película"></div>
+    <div>
+      <h1 class="detail-hero__title">Sombras de ciudad (2025)</h1>
+      <p class="detail-hero__meta">
+        <span>Dir. Lee Chen</span> •
+        <span>Noir</span> •
+        <span>128 min</span> •
+        <span class="rating" style="--val:84" data-rating="8.4"></span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<main class="container detail-content">
+  <article class="panel">
+    <h2 class="section__title">Sinopsis</h2>
+    <p>En una metrópoli que nunca duerme, una detective persigue una red de corrupción que conecta élites y bajos fondos. El caso pondrá a prueba sus lealtades y la frontera entre justicia y venganza.</p>
+    <h3 class="section__title">Crítica</h3>
+    <p>Una dirección elegante con puesta en escena milimétrica. El diseño sonoro realza cada silencio y la fotografía juega con el claroscuro para construir tensión. Un noir contemporáneo que respira clásico.</p>
+  </article>
+
+  <aside class="panel">
+    <h2 class="section__title">Reparto principal</h2>
+    <div class="cast">
+      <figure class="actor">
+        <div class="actor__img" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdyIiBjeD0iNTAlIiBjeT0iNDAlIiByPSI3MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4YjVjZjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjJkM2VlIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiByeD0iNjAuMCIgZmlsbD0idXJsKCNncikiLz4KICA8Y2lyY2xlIGN4PSIxNTAuMCIgY3k9IjEyNi4wIiByPSI1NC4wIiBmaWxsPSIjZWFiMzA4IiBvcGFjaXR5PSIwLjg1Ii8+CiAgPHJlY3QgeD0iNjYuMCIgeT0iMTgwLjAiIHdpZHRoPSIxNjguMDAwMDAwMDAwMDAwMDMiIGhlaWdodD0iNzguMCIgcng9IjM5LjAiIGZpbGw9IiNlYWIzMDgiIG9wYWNpdHk9IjAuODUiLz4KICA8dGV4dCB4PSI1MCUiIHk9IjI3MC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSW50ZXIsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjY2IiBmaWxsPSIjMTExIiBvcGFjaXR5PSIwLjQiPkFNPC90ZXh0Pgo8L3N2Zz4=')"></div>
+        <figcaption>
+          <p class="actor__name">A. Morgan</p>
+          <p class="actor__role">Detective Vega</p>
+        </figcaption>
+      </figure>
+      <figure class="actor">
+        <div class="actor__img" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdyIiBjeD0iNTAlIiBjeT0iNDAlIiByPSI3MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNlZjQ0NDQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTRiOGE2Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiByeD0iNjAuMCIgZmlsbD0idXJsKCNncikiLz4KICA8Y2lyY2xlIGN4PSIxNTAuMCIgY3k9IjEyNi4wIiByPSI1NC4wIiBmaWxsPSIjZjU5ZTBiIiBvcGFjaXR5PSIwLjg1Ii8+CiAgPHJlY3QgeD0iNjYuMCIgeT0iMTgwLjAiIHdpZHRoPSIxNjguMDAwMDAwMDAwMDAwMDMiIGhlaWdodD0iNzguMCIgcng9IjM5LjAiIGZpbGw9IiNmNTllMGIiIG9wYWNpdHk9IjAuODUiLz4KICA8dGV4dCB4PSI1MCUiIHk9IjI3MC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSW50ZXIsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjY2IiBmaWxsPSIjMTExIiBvcGFjaXR5PSIwLjQiPktEPC90ZXh0Pgo8L3N2Zz4=')"></div>
+        <figcaption>
+          <p class="actor__name">K. Duarte</p>
+          <p class="actor__role">Fiscal Ramos</p>
+        </figcaption>
+      </figure>
+      <figure class="actor">
+        <div class="actor__img" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdyIiBjeD0iNTAlIiBjeT0iNDAlIiByPSI3MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyMmM1NWUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjQzZjVlIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiByeD0iNjAuMCIgZmlsbD0idXJsKCNncikiLz4KICA8Y2lyY2xlIGN4PSIxNTAuMCIgY3k9IjEyNi4wIiByPSI1NC4wIiBmaWxsPSIjYTc4YmZhIiBvcGFjaXR5PSIwLjg1Ii8+CiAgPHJlY3QgeD0iNjYuMCIgeT0iMTgwLjAiIHdpZHRoPSIxNjguMDAwMDAwMDAwMDAwMDMiIGhlaWdodD0iNzguMCIgcng9IjM5LjAiIGZpbGw9IiNhNzhiZmEiIG9wYWNpdHk9IjAuODUiLz4KICA8dGV4dCB4PSI1MCUiIHk9IjI3MC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSW50ZXIsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjY2IiBmaWxsPSIjMTExIiBvcGFjaXR5PSIwLjQiPlNQPC90ZXh0Pgo8L3N2Zz4=')"></div>
+        <figcaption>
+          <p class="actor__name">S. Park</p>
+          <p class="actor__role">Sombra</p>
+        </figcaption>
+      </figure>
+      <figure class="actor">
+        <div class="actor__img" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdyIiBjeD0iNTAlIiBjeT0iNDAlIiByPSI3MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4YjVjZjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjJkM2VlIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiByeD0iNjAuMCIgZmlsbD0idXJsKCNncikiLz4KICA8Y2lyY2xlIGN4PSIxNTAuMCIgY3k9IjEyNi4wIiByPSI1NC4wIiBmaWxsPSIjZWFiMzA4IiBvcGFjaXR5PSIwLjg1Ii8+CiAgPHJlY3QgeD0iNjYuMCIgeT0iMTgwLjAiIHdpZHRoPSIxNjguMDAwMDAwMDAwMDAwMDMiIGhlaWdodD0iNzguMCIgcng9IjM5LjAiIGZpbGw9IiNlYWIzMDgiIG9wYWNpdHk9IjAuODUiLz4KICA8dGV4dCB4PSI1MCUiIHk9IjI3MC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSW50ZXIsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjY2IiBmaWxsPSIjMTExIiBvcGFjaXR5PSIwLjQiPlJWPC90ZXh0Pgo8L3N2Zz4=')"></div>
+        <figcaption>
+          <p class="actor__name">R. Vidal</p>
+          <p class="actor__role">Comisario Lobo</p>
+        </figcaption>
+      </figure>
+    </div>
+  </aside>
+</main>
+
+  
+<section id="portfolio" class="container" tabindex="-1">
+  <section class="hero-portfolio">
+    <span class="tag">Disponible</span>
+    <h1 class="title">Hola, soy <strong>Daniel</strong> — Frontend dev</h1>
+    <p class="subtitle">Construyo interfaces limpias, accesibles y rápidas. Esta práctica integra HTML semántico, Grid + Flex, variables CSS, pseudoclases y adaptabilidad.</p>
+    <p><a class="cta" href="mailto:daniel@example.com">Contactar</a></p>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">Proyectos</h2>
+    <div class="projects">
+      <article class="project" style="grid-column: span 7;">
+        <div class="project__cover" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjYwMCIgdmlld0JveD0iMCAwIDE2MDAgNjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmcxMzY0IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhiNWNmNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMmQzZWUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcxMzY0KSIvPgogIDxnIG9wYWNpdHk9IjAuMjUiPgogICAgPGNpcmNsZSBjeD0iMzIwLjAiIGN5PSIzNjAuMCIgcj0iMzAwLjAiIGZpbGw9IiNlYWIzMDgiLz4KICAgIDxjaXJjbGUgY3g9IjExMjAuMCIgY3k9IjI0MC4wIiByPSIyNzAuMCIgZmlsbD0iIzBlYTVlOSIvPgogIDwvZz4KICA8dGV4dCB4PSI1MCUiIHk9IjU4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkludGVyLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI3MiIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iMC4xNSI+RmlsbWF4PC90ZXh0Pgo8L3N2Zz4=')"></div>
+        <h3 class="project__title">Filmax Magazine (esta práctica)</h3>
+        <p class="project__meta">HTML + CSS • Semántico • Responsive</p>
+      </article>
+      <article class="project" style="grid-column: span 5;">
+        <div class="project__cover" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iOTAwIiB2aWV3Qm94PSIwIDAgNjAwIDkwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImcyMTA2IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyYzU1ZSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNDNmNWUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJncmFpbiI+CiAgICAgIDxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjIiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz4KICAgICAgPGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMC4yIi8+CiAgICAgIDxmZUJsZW5kIG1vZGU9Im92ZXJsYXkiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2cyMTA2KSIvPgogIDxnIG9wYWNpdHk9IjAuMjUiIGZpbHRlcj0idXJsKCNncmFpbikiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwMDAiLz48L2c+CiAgPGNpcmNsZSBjeD0iMTUwLjAiIGN5PSIyNzAuMCIgcj0iMTA4LjAiIGZpbGw9IiNhNzhiZmEiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjI3MC4wIiB5PSIxMzUuMCIgd2lkdGg9IjI0MC4wIiBoZWlnaHQ9IjYzMC4wIiByeD0iMjQuMCIgZmlsbD0iIzA2YjZkNCIgb3BhY2l0eT0iMC43Ii8+CiAgPHBhdGggZD0iTSAwIDcyMC4wIEMgMTUwLjAgNjMwLjAsIDMwMC4wIDgxMC4wLCA2MDAgNjc1LjAgTCA2MDAgOTAwIEwgMCA5MDAgWiIgZmlsbD0iI2ZiNzE4NSIgb3BhY2l0eT0iMC42Ii8+CiAgPHRleHQgeD0iNTAlIiB5PSI4NzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJbnRlciwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzYiIGZpbGw9IiMxMTEiIG9wYWNpdHk9IjAuMzUiPkF2ZW50dXJhIE5lbzwvdGV4dD4KPC9zdmc+')"></div>
+        <h3 class="project__title">Página detalle</h3>
+        <p class="project__meta">Hero con fondo, reparto y rating</p>
+      </article>
+      <article class="project">
+        <div class="project__cover" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iOTAwIiB2aWV3Qm94PSIwIDAgNjAwIDkwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImcxMDAzIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhiNWNmNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMmQzZWUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJncmFpbiI+CiAgICAgIDxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjIiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz4KICAgICAgPGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMC4yIi8+CiAgICAgIDxmZUJsZW5kIG1vZGU9Im92ZXJsYXkiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2cxMDAzKSIvPgogIDxnIG9wYWNpdHk9IjAuMjUiIGZpbHRlcj0idXJsKCNncmFpbikiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwMDAiLz48L2c+CiAgPGNpcmNsZSBjeD0iMTUwLjAiIGN5PSIyNzAuMCIgcj0iMTA4LjAiIGZpbGw9IiNlYWIzMDgiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjI3MC4wIiB5PSIxMzUuMCIgd2lkdGg9IjI0MC4wIiBoZWlnaHQ9IjYzMC4wIiByeD0iMjQuMCIgZmlsbD0iIzBlYTVlOSIgb3BhY2l0eT0iMC43Ii8+CiAgPHBhdGggZD0iTSAwIDcyMC4wIEMgMTUwLjAgNjMwLjAsIDMwMC4wIDgxMC4wLCA2MDAgNjc1LjAgTCA2MDAgOTAwIEwgMCA5MDAgWiIgZmlsbD0iI2Y5NzMxNiIgb3BhY2l0eT0iMC42Ii8+CiAgPHRleHQgeD0iNTAlIiB5PSI4NzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJbnRlciwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzYiIGZpbGw9IiMxMTEiIG9wYWNpdHk9IjAuMzUiPkNsw6FzaWNvczwvdGV4dD4KPC9zdmc+')"></div>
+        <h3 class="project__title">Landing minimal</h3>
+        <p class="project__meta">Tipografía + accesibilidad</p>
+      </article>
+      <article class="project">
+        <div class="project__cover" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iOTAwIiB2aWV3Qm94PSIwIDAgNjAwIDkwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Imc1NTE5IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VmNDQ0NCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNGI4YTYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJncmFpbiI+CiAgICAgIDxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjIiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz4KICAgICAgPGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMC4yIi8+CiAgICAgIDxmZUJsZW5kIG1vZGU9Im92ZXJsYXkiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2c1NTE5KSIvPgogIDxnIG9wYWNpdHk9IjAuMjUiIGZpbHRlcj0idXJsKCNncmFpbikiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwMDAiLz48L2c+CiAgPGNpcmNsZSBjeD0iMTUwLjAiIGN5PSIyNzAuMCIgcj0iMTA4LjAiIGZpbGw9IiNmNTllMGIiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjI3MC4wIiB5PSIxMzUuMCIgd2lkdGg9IjI0MC4wIiBoZWlnaHQ9IjYzMC4wIiByeD0iMjQuMCIgZmlsbD0iIzEwYjk4MSIgb3BhY2l0eT0iMC43Ii8+CiAgPHBhdGggZD0iTSAwIDcyMC4wIEMgMTUwLjAgNjMwLjAsIDMwMC4wIDgxMC4wLCA2MDAgNjc1LjAgTCA2MDAgOTAwIEwgMCA5MDAgWiIgZmlsbD0iIzYwYTVmYSIgb3BhY2l0eT0iMC42Ii8+CiAgPHRleHQgeD0iNTAlIiB5PSI4NzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJbnRlciwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzYiIGZpbGw9IiMxMTEiIG9wYWNpdHk9IjAuMzUiPkVudHJldmlzdGFzPC90ZXh0Pgo8L3N2Zz4=')"></div>
+        <h3 class="project__title">Blog técnico</h3>
+        <p class="project__meta">Artículos y snippets</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">Habilidades</h2>
+    <div class="skills">
+      <span class="skill">HTML semántico</span>
+      <span class="skill">CSS Grid & Flex</span>
+      <span class="skill">Responsive Design</span>
+      <span class="skill">Accesibilidad</span>
+      <span class="skill">BEM</span>
+      <span class="skill">Transiciones</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">Contacto</h2>
+    <form class="contact" onsubmit="return false">
+      <input type="text" placeholder="Nombre" aria-label="Nombre" required />
+      <input type="email" placeholder="Email" aria-label="Email" required />
+      <textarea placeholder="Mensaje" aria-label="Mensaje"></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+</section>
+
+  
+<footer class="footer">
+  <div class="container footer__grid">
+    <p>© 2025 Daniel — Práctica Módulo 2 (HTML + CSS)</p>
+    <p><a href="#home">Inicio</a></p>
+    <p><a href="mailto:daniel@example.com">Email</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
